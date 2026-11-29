@@ -1,7 +1,7 @@
 require('dotenv').config()
 const express = require('express')
 const cors = require('cors')
-const indexRouter = require('./routes')
+const roomsRouter = require('./routes/rooms')
 
 const app = express()
 const corsOption = {
@@ -11,7 +11,7 @@ const corsOption = {
 app.use(cors(corsOption))
 app.use(express.json())
 
-app.use('/', indexRouter)
+app.use('/api/rooms', roomsRouter)
 
 app.listen(process.env.PORT, () => {
     console.log('Server started successfully')
