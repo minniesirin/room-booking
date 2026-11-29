@@ -14,7 +14,7 @@ router.get('/', async (req, res) => {
 
             return res.status(200).json({
                 message: "Success",
-                rooms: result
+                result
             })
         }
 
@@ -30,7 +30,7 @@ router.get('/', async (req, res) => {
         )
         res.json({
             message: "Success",
-            rooms: limitedRoom
+            result: limitedRoom
         })
     }
     catch(err){
@@ -53,7 +53,7 @@ router.get('/:id', async (req, res) => {
 
         res.status(200).json({
             message: "Success",
-            rooms: result
+            result
         })
     }
     catch(err){
