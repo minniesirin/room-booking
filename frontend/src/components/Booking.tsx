@@ -21,7 +21,8 @@ function Booking() {
             setRoom(res.data.result[0])
         }
         catch(err: any | AxiosError){
-            console.log(err.response.message)
+            console.log(err.message)
+            console.log(err.response.data.message)
         }
     }
 

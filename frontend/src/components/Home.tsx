@@ -24,7 +24,8 @@ function Home() {
             setRooms(res.data.result)    
         }
         catch(err: any | AxiosError){
-            console.log(err.response.message);
+            console.log(err.message);
+            console.log(err.response.data.message)
         }
     }
 
