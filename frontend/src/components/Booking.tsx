@@ -17,8 +17,8 @@ function Booking() {
 
     async function fetchRoomDetail(){
         try{
-            const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/mock-rooms/${id}`)
-            setRoom(res.data.room)
+            const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/rooms/${id}`)
+            setRoom(res.data.result[0])
         }
         catch(err: any | AxiosError){
             console.log(err.response.message)

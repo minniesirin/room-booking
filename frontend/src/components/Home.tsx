@@ -16,12 +16,12 @@ function Home() {
 
     async function fetchRoomsData(){
         try{
-            const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/mock-rooms`, {
+            const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/rooms`, {
                 params: {
                     limit: 3
                 }
             })   
-            setRooms(res.data.rooms)    
+            setRooms(res.data.result)    
         }
         catch(err: any | AxiosError){
             console.log(err.response.message);
