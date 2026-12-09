@@ -5,6 +5,7 @@ import Booking from "./components/Booking"
 import Register from "./components/Register"
 import Login from "./components/Login"
 import Layout from "./components/Layout"
+import Reservations from "./components/Reservations"
 
 function App(){
   return(
@@ -16,6 +17,7 @@ function App(){
           <Route path='/booking/:id' element={<Booking />}></Route>
           <Route path='/register' element={<Register />}></Route>
           <Route path='/login' element={<Login />}></Route>
+          <Route path='/reservations' element={<Reservations />}></Route>
           </Route>
       </Routes>
     </BrowserRouter>

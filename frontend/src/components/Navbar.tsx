@@ -10,7 +10,7 @@ export default function Navbar() {
     const navItems = [
         { name: 'Home', path: '/' },
         { name: 'All Meeting Rooms', path: '/rooms' },
-        { name: 'Reservation', path: '/' },
+        { name: 'My reservation', path: '/reservations' },
     ];
 
     const closeSidebar = () => setIsSidebarOpen(false);
