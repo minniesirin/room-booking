@@ -12,7 +12,7 @@ function Register() {
         e.preventDefault()
 
         try{
-            const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/register`, {
+            await axios.post(`${import.meta.env.VITE_API_URL}/api/register`, {
                 email,
                 password
             })
