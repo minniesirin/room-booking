@@ -10,7 +10,6 @@ interface RoomProps {
     name: string
     location: string
     capacity: number
-    is_active: boolean
     image_url: string
 }
 

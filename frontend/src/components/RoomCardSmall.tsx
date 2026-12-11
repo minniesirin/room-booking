@@ -3,7 +3,6 @@ interface RoomProps{
     name: string
     location: string
     capacity: number
-    is_active: boolean
 }
 
 function RoomsCardSmall(props: RoomProps) {
