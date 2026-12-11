@@ -6,6 +6,9 @@ const pool = mysql.createPool({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
+    ssl: process.env.ENABLE_SSL === 'TRUE' ? {
+        minVersion: 'TLSv1.2',
+    } : null,
     timezone: "+00:00"
 })
 
