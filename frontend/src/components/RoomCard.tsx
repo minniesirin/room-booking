@@ -6,16 +6,17 @@ interface RoomProps{
     location: string
     capacity: number
     is_active: boolean
+    image_url: string
 }
 
 function RoomsCard(props: RoomProps) {
-    const { id, name, location, capacity } = props
+    const { id, name, location, capacity, image_url } = props
 
     return (
         <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
             {/* ส่วนรูปภาพ / Placeholder ด้านบน */}
-            <div className="h-44 bg-slate-200 flex items-center justify-center text-slate-400 text-sm">
-                รูปภาพห้องประชุม
+            <div className="h-44 bg-slate-200 flex items-center justify-center text-slate-400 text-sm overflow-hidden">
+                <img src={image_url} alt="" className="w-full h-full object-cover"/>
             </div>
 
             {/* เนื้อหาในการ์ด */}

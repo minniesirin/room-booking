@@ -65,6 +65,10 @@ const getBookingsByFilter = async (filter) => {
         sql += `AND room_id = ?\n`
         params.push(room_id)
     }
+    if(user_id){
+        sql += `AND user_id = ?\n`
+        params.push(user_id)
+    }
     if(date){
         const dayStartUtc = new Date(`${date}T00:00:00+07:00`)
         const dayEndUtc = new Date(dayStartUtc.getTime() + 24 * 60 *60 * 1000)

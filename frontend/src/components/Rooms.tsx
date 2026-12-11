@@ -8,6 +8,7 @@ interface RoomProps{
     location: string
     capacity: number
     is_active: boolean
+    image_url: string
 }
 
 function Rooms() {
@@ -57,9 +58,9 @@ function Rooms() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {
                     rooms.map((room: RoomProps) => {
-                        const {id, name, location, capacity, is_active} = room
+                        const {id, name, location, capacity, is_active, image_url} = room
                         return (
-                            <RoomCard key={id} id={id} name={name} location={location} capacity={capacity} is_active={is_active} />
+                            <RoomCard key={id} id={id} name={name} location={location} capacity={capacity} is_active={is_active} image_url={image_url} />
                         )
                     })
                 }

@@ -11,15 +11,16 @@ interface RoomProps {
     location: string
     capacity: number
     is_active: boolean
+    image_url: string
 }
 
-interface Slot{
+interface Slot {
     id: string
     start: string
     end: string
 }
 
-interface Booking{
+interface Booking {
     id: string
     start_time: string
     end_time: string
@@ -31,6 +32,7 @@ function Booking() {
     const [date, setDate] = useState<string>(getTodayDate)
     const [bookedSlotsId, setbookedSlotsId] = useState<string[]>([])
     const [selectedSlotsId, setselectedSlotsId] = useState<string[]>([])
+    const [error, setError] = useState<string | null>(null)
     const navigate = useNavigate()
 
     const slots = [
@@ -57,7 +59,7 @@ function Booking() {
     }
 
     async function fetchRoomBookings() {
-        try{
+        try {
             const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/booking`, {
                 params: {
                     roomId: room?.id,
@@ -83,37 +85,37 @@ function Booking() {
 
             setbookedSlotsId(bookedId)
         }
-        catch(err: any | AxiosError){
+        catch (err: any | AxiosError) {
             console.log(err.message)
             console.log(err.response.data.message)
         }
     }
 
-    function handleChangeDate(newDate: string){
+    function handleChangeDate(newDate: string) {
         setDate(newDate)
         setselectedSlotsId([])
     }
 
-    function handleToggleSlot(slotId: string){ // เลือกได้สูงสุด 2 ช่องที่ติดกัน
+    function handleToggleSlot(slotId: string) { // เลือกได้สูงสุด 2 ช่องที่ติดกัน
         setselectedSlotsId((prev: string[]) => {
             // เคยเลือกแล้ว เอาออก
-            if(prev.includes(slotId)){
+            if (prev.includes(slotId)) {
                 return prev.filter((id: string) => id != slotId)
             }
 
             // เลือกช่องนี้เป็นช่องแรก
-            if(prev.length == 0){
+            if (prev.length == 0) {
                 return [slotId]
             }
 
             // เคยเลือกแล้วหนึ่งช่อง
-            if(prev.length == 1){
+            if (prev.length == 1) {
                 const firstIndex = slots.findIndex((s) => s.id === prev[0])
                 const secondIndex = slots.findIndex((s) => s.id === slotId)
                 const isAdjacent = Math.abs(secondIndex - firstIndex) === 1
 
                 // ช่องแรกกับช่องสองติดกัน
-                if(isAdjacent){
+                if (isAdjacent) {
                     return [...prev, slotId].sort((a, b) => {
                         return slots.findIndex((s) => s.id === a) - slots.findIndex((s) => s.id === b)
                     })
@@ -128,19 +130,19 @@ function Booking() {
         })
     }
 
-    function getTodayDate(){
+    function getTodayDate() {
         return new Date().toLocaleDateString("en-CA", {
             timeZone: "Asia/Bangkok"
         })
     }
 
-    function getSelectedSummary(): string{
+    function getSelectedSummary(): string {
         const selectedSlots = slots.filter((s: Slot) => selectedSlotsId.includes(s.id))
 
-        if(!date || selectedSlots.length === 0) return "ยังไม่ได้เลือก"
+        if (!date || selectedSlots.length === 0) return "ยังไม่ได้เลือก"
 
         const [year, month, day] = date.split('-').map(Number)
-        const localDate = new Date(year, month-1, day)
+        const localDate = new Date(year, month - 1, day)
         const dateUsFormat = new Intl.DateTimeFormat("en-US", {
             day: "numeric",
             month: "short",
@@ -149,30 +151,31 @@ function Booking() {
 
         // เวลา local
         const selectedStartTime = selectedSlots[0].start
-        const selectedEndTime = selectedSlots.length > 1 ? selectedSlots[selectedSlots.length-1].end : selectedSlots[0].end
+        const selectedEndTime = selectedSlots.length > 1 ? selectedSlots[selectedSlots.length - 1].end : selectedSlots[0].end
 
         return `${dateUsFormat} ${selectedStartTime} - ${selectedEndTime}`
     }
 
-    async function handleSubmitBooking(){
+    async function handleSubmitBooking() {
         const selectedSlots = slots.filter((s: Slot) => selectedSlotsId.includes(s.id))
 
-        if(selectedSlots.length === 0) return
+        if (selectedSlots.length === 0) return
 
         // เวลา local รูปแบบ hh:mm 
         const selectedStartTime = selectedSlots[0].start
-        const selectedEndTime = selectedSlots.length > 1 ? selectedSlots[selectedSlots.length-1].end : selectedSlots[0].end
+        const selectedEndTime = selectedSlots.length > 1 ? selectedSlots[selectedSlots.length - 1].end : selectedSlots[0].end
 
         // แปลง local เป็น date object
         const bookingStartTime = new Date(`${date}T${selectedStartTime}:00+07:00`)
         const bookingEndTime = new Date(`${date}T${selectedEndTime}:00+07:00`)
 
-        try{
+        try {
             await axios.post(`${import.meta.env.VITE_API_URL}/api/booking`, {
                 roomId: id,
+                date: date,
                 startTime: bookingStartTime,
                 endTime: bookingEndTime
-            },{
+            }, {
                 headers: {
                     'authorization': `Bearer ${getToken()}`
                 }
@@ -180,9 +183,10 @@ function Booking() {
 
             navigate('/reservations')
         }
-        catch(err: any | AxiosError){
+        catch (err: any | AxiosError) {
             console.log(err.message)
             console.log(err.response.data.message)
+            setError(err.response.data.message)
         }
     }
 
@@ -191,7 +195,7 @@ function Booking() {
     }, [id])
 
     useEffect(() => {
-        if(!room?.id || !date) return
+        if (!room?.id || !date) return
         fetchRoomBookings()
     }, [room, date])
 
@@ -202,8 +206,8 @@ function Booking() {
     return (
         <main className="min-h-screen w-full bg-slate-50 grid grid-cols-1 lg:grid-cols-2">
             {/* ฝั่งซ้าย: พื้นที่ใส่รูปภาพเต็มครึ่งหน้า */}
-            <div className="min-h-[360px] lg:min-h-screen bg-slate-200 flex items-center justify-center text-slate-400 text-base font-medium border-b lg:border-b-0 lg:border-r border-slate-200/80">
-                รูปภาพห้องประชุม
+            <div className="min-h-[360px] lg:min-h-screen bg-slate-200 flex items-center justify-center text-slate-400 text-base font-medium border-b lg:border-b-0 lg:border-r border-slate-200/80 overflow-hidden">
+                <img src={room.image_url} alt="" className="w-full h-full object-cover" />
             </div>
 
             {/* ฝั่งขวา: รายละเอียดห้องและปุ่มกดจอง */}
@@ -237,7 +241,7 @@ function Booking() {
                             </div>
                         </div>
                     </div>
-                    
+
                     {/* เลือกช่วงเวลา */}
                     <div className="mt-8 pt-8 border-t border-slate-100">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -246,7 +250,7 @@ function Booking() {
                                     เลือกวันที่และช่วงเวลา
                                 </div>
                                 <div className="text-xs text-slate-400 mt-0.5">
-                                    กดเลือกช่วงเวลาที่ต้องการจอง (ช่องละ 1 ชั่วโมง)<br/>
+                                    กดเลือกช่วงเวลาที่ต้องการจอง (ช่องละ 1 ชั่วโมง)<br />
                                     จองได้ต่อเนื่องมากที่สุด 2 ชั่วโมง
                                 </div>
                             </div>
@@ -277,10 +281,19 @@ function Booking() {
 
                         {/* ตารางปุ่มเลือกช่วงเวลา */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                            { slots.map((slot: Slot) => <SlotButton key={slot.id} slot={slot} isBooked={bookedSlotsId.includes(slot.id)} isSelected={selectedSlotsId.includes(slot.id)} handleToggle={handleToggleSlot} />) }
+                            {slots.map((slot: Slot) => <SlotButton key={slot.id} slot={slot} isBooked={bookedSlotsId.includes(slot.id)} isSelected={selectedSlotsId.includes(slot.id)} handleToggle={handleToggleSlot} />)}
                         </div>
                     </div>
                 </div>
+
+                { error &&
+                    <div
+                        role="alert"
+                        className="bg-red-100 border border-red-300 text-red-800 mt-6 px-4 py-3 rounded-md text-sm"
+                    >
+                        เกิดข้อผิดพลาด
+                    </div>
+                }
 
                 {/* สรุปการจอง */}
                 <div className="mt-10 pt-6 border-t border-slate-100 space-y-4">
