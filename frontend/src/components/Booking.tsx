@@ -185,7 +185,17 @@ function Booking() {
         catch (err: any | AxiosError) {
             console.log(err.message)
             console.log(err.response.data.message)
-            setError(err.response.data.message)
+
+            const code = err.status
+            console.log(code)
+            if(code === 400 && err.response.data.message === "No quota left")
+                setError("คุณจองครบโควตา 2 ชั่วโมงต่อวันแล้ว")
+            else if(code === 401)
+                setError("กรุณาล็อกอินก่อนทำการจอง")
+            else if(code === 409 && err.response.data.message === "Try again")
+                setError("กรุณาลองอีกครั้ง")
+            else if(code === 500) setError("เกิดข้อผิดพลาดในระบบ")
+            else setError("เกิดข้อผิดพลาด")
         }
     }
 
@@ -290,7 +300,7 @@ function Booking() {
                         role="alert"
                         className="bg-red-100 border border-red-300 text-red-800 mt-6 px-4 py-3 rounded-md text-sm"
                     >
-                        เกิดข้อผิดพลาด
+                        {error}
                     </div>
                 }
 

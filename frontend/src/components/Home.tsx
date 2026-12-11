@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router"
 import RoomCardSmall from "./RoomCardSmall"
 
-interface RoomProps{
+interface RoomProps {
     id: number
     name: string
     location: string
@@ -13,16 +13,16 @@ interface RoomProps{
 function Home() {
     const [rooms, setRooms] = useState([])
 
-    async function fetchRoomsData(){
-        try{
+    async function fetchRoomsData() {
+        try {
             const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/rooms`, {
                 params: {
                     limit: 3
                 }
-            })   
-            setRooms(res.data.result)    
+            })
+            setRooms(res.data.result)
         }
-        catch(err: any | AxiosError){
+        catch (err: any | AxiosError) {
             console.log(err.message);
             console.log(err.response.data.message)
         }
@@ -35,10 +35,24 @@ function Home() {
     return (
         <main className="min-h-screen flex flex-col">
             {/* Hero Section: เต็มหน้าจอ (100vh) จัดข้อความอยู่ตรงกลาง */}
-            <section className="h-screen w-full flex items-center justify-center bg-slate-900 text-white px-4">
+            <section className="h-screen w-full flex flex-col items-center justify-center bg-slate-900 text-white px-4">
                 <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-center tracking-tight">
-                Meeting Room Booking System
+                    Meeting Room Booking System
                 </h1>
+                <div className="flex flex-wrap items-center justify-center gap-10 mt-10">
+                    <Link
+                        to='/register'
+                        className="px-6 py-3 rounded-lg bg-white text-slate-900 font-medium hover:bg-slate-200 transition-colors cursor-pointer"
+                    >
+                        สมัครสมาชิก
+                    </Link>
+                    <Link
+                        to='/rooms'
+                        className="px-6 py-3 rounded-lg bg-slate-800 text-white border border-slate-700 font-medium hover:bg-slate-700 transition-colors cursor-pointer"
+                    >
+                        จองห้องประชุม
+                    </Link>
+                </div>
             </section>
 
             {/* Content Section: ส่วนรายละเอียดด้านล่างเมื่อเลื่อนลงมา */}
